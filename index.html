@@ -7,7 +7,7 @@
 </head>
 <body>
 
-  <h1>🚦 Calculadora de Onda Verde (6 Semáforos solo offset)</h1>
+  <h1>🚦 Calculadora de Onda Verde (solo offset)</h1>
 
   <div class="card">
     <h3>1. Parámetros de la Avenida</h3>
@@ -42,8 +42,11 @@
       </thead>
       <tbody id="inputs-semaforos"></tbody>
     </table>
-    <button id="btn-calcular">Calcular Offsets</button>
+            <button type="button" id="btn-agregar-semaforo">
+              + Agregar semáforo
+            </button>
     <div id="mensaje-error" class="error"></div>
+    <button id="btn-calcular">Calcular Offsets</button>
   </div>
 
   <div class="card" id="panel-resultados" style="display:none;">

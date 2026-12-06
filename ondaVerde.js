@@ -1,33 +1,47 @@
-const datosIniciales = [
-  { nombre: "Semáforo 1 (Inicio)", dist: 0 },
-  { nombre: "Semáforo 2", dist: 150 },
-  { nombre: "Semáforo 3", dist: 220 },
-  { nombre: "Semáforo 4", dist: 180 },
-  { nombre: "Semáforo 5", dist: 300 },
-  { nombre: "Semáforo 6 (Fin)", dist: 250 }
-];
 
-// Cargar las filas iniciales cuando abre la página
+// Cargar la página
 document.addEventListener('DOMContentLoaded', () => {
   const tbodyInputs = document.getElementById('inputs-semaforos');
-  
-  datosIniciales.forEach((d, i) => {
-    tbodyInputs.innerHTML += `
-      <tr>
-        <td><strong>${i + 1}</strong></td>
-        <td><input type="text" id="nombre-${i}" value="${d.nombre}"></td>
-        <td><input type="number" id="dist-${i}" value="${d.dist}" ${i === 0 ? 'disabled' : ''}></td>
-      </tr>
-    `;
+
+  // Agregar el primer semáforo automáticamente
+  agregarSemaforo('Semáforo 1 (Inicio)', 0);
+
+  // Botón para agregar semáforos
+  document.getElementById('btn-agregar-semaforo').addEventListener('click', () => {
+    const cantidad = tbodyInputs.children.length + 1;
+
+    agregarSemaforo(`Semáforo ${cantidad}`, 100);
   });
 
+  // Botón para calcular
   document.getElementById('btn-calcular').addEventListener('click', ejecutarCalculo);
 });
+
+
+// Función para agregar una nueva fila
+function agregarSemaforo(nombre, distancia) {
+  const tbodyInputs = document.getElementById('inputs-semaforos');
+  const index = tbodyInputs.children.length;
+
+  tbodyInputs.insertAdjacentHTML('beforeend', `
+    <tr>
+      <td><strong>${index + 1}</strong></td>
+      <td>
+        <input type="text" id="nombre-${index}" value="${nombre}">
+      </td>
+      <td>
+        <input type="number" id="dist-${index}" value="${distancia}" min="0"
+        ${index === 0 ? 'disabled' : ''}>
+      </td>
+    </tr>
+  `);
+}
+
 
 // Función pura con los cálculos matemáticos
 function calcularOffsets(config, semaforos) {
   const { velocidadKmh, ciclo, sentido } = config;
-  
+
   if (isNaN(velocidadKmh) || isNaN(ciclo) || velocidadKmh <= 0 || ciclo <= 0) {
     throw new Error("La velocidad y el ciclo deben ser mayores a 0.");
   }
@@ -35,8 +49,10 @@ function calcularOffsets(config, semaforos) {
   const velocidadMs = velocidadKmh / 3.6;
 
   let distAcumulada = 0;
+
   const datosBase = semaforos.map((sem, index) => {
     if (index > 0) distAcumulada += sem.distanciaAnterior;
+
     return {
       nombre: sem.nombre || `Semáforo ${index + 1}`,
       distanciaAcumulada: distAcumulada
@@ -46,8 +62,8 @@ function calcularOffsets(config, semaforos) {
   const distanciaTotal = distAcumulada;
 
   const resultados = datosBase.map((sem) => {
-    const distanciaEfectiva = sentido === 'ida' 
-      ? sem.distanciaAcumulada 
+    const distanciaEfectiva = sentido === 'ida'
+      ? sem.distanciaAcumulada
       : (distanciaTotal - sem.distanciaAcumulada);
 
     const tiempoViaje = distanciaEfectiva / velocidadMs;
@@ -71,7 +87,8 @@ function calcularOffsets(config, semaforos) {
   };
 }
 
-// Leer el formulario y mostrar resultados en pantalla
+
+// Leer el formulario y mostrar resultados
 function ejecutarCalculo() {
   const errorDiv = document.getElementById('mensaje-error');
   errorDiv.textContent = '';
@@ -83,8 +100,12 @@ function ejecutarCalculo() {
       sentido: document.getElementById('sentido').value
     };
 
+    const tbodyInputs = document.getElementById('inputs-semaforos');
+    const cantidadSemaforos = tbodyInputs.children.length;
+
     const semaforos = [];
-    for (let i = 0; i < 6; i++) {
+
+    for (let i = 0; i < cantidadSemaforos; i++) {
       semaforos.push({
         nombre: document.getElementById(`nombre-${i}`).value,
         distanciaAnterior: parseFloat(document.getElementById(`dist-${i}`).value) || 0
@@ -94,14 +115,16 @@ function ejecutarCalculo() {
     const data = calcularOffsets(config, semaforos);
 
     document.getElementById('panel-resultados').style.display = 'block';
+
     document.getElementById('resumen-texto').innerHTML = `
-      <strong>Distancia total:</strong> ${data.resumen.distanciaTotal} m | 
-      <strong>Velocidad:</strong> ${data.resumen.velocidadMs} m/s | 
+      <strong>Distancia total:</strong> ${data.resumen.distanciaTotal} m |
+      <strong>Velocidad:</strong> ${data.resumen.velocidadMs} m/s |
       <strong>Tiempo total de recorrido:</strong> ${data.resumen.tiempoTotalViaje} s
     `;
 
     const tbodyRes = document.getElementById('tabla-resultados');
     tbodyRes.innerHTML = '';
+
     data.semaforos.forEach(s => {
       tbodyRes.innerHTML += `
         <tr>
