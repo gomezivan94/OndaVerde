@@ -1,2 +1,2 @@
 # OndaVerde
-App para calcular distancias y tiempo entre semaforos para crear una onda verde
+app para calcular offset de onda verde en avenida presidente peron
