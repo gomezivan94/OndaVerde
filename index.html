@@ -3,19 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <title>Calculadora de Onda Verde (Solo Offset)</title>
-  <style>
-    body { font-family: system-ui, sans-serif; max-width: 750px; margin: 20px auto; padding: 0 15px; background: #f4f6f8; }
-    .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-bottom: 20px; }
-    .grid-config { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; }
-    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-    th, td { padding: 10px; border-bottom: 1px solid #ddd; text-align: center; }
-    th { background: #2c3e50; color: white; }
-    input, select { width: 90%; padding: 6px; border: 1px solid #ccc; border-radius: 4px; }
-    button { background: #27ae60; color: white; border: none; padding: 12px 24px; font-size: 16px; border-radius: 6px; cursor: pointer; margin-top: 15px; }
-    button:hover { background: #219150; }
-    .error { color: #c0392b; font-weight: bold; margin-top: 10px; }
-    .badge-offset { background: #d4edda; color: #155724; padding: 4px 10px; border-radius: 4px; font-weight: bold; font-size: 1.05em; }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -26,11 +14,11 @@
     <div class="grid-config">
       <div>
         <label>Velocidad (km/h):</label>
-        <input type="number" id="velocidad" value="45">
+        <input type="number" id="velocidad" value="40">
       </div>
       <div>
         <label>Ciclo común (seg):</label>
-        <input type="number" id="ciclo" value="80">
+        <input type="number" id="ciclo" value="90">
       </div>
       <div>
         <label>Sentido de onda:</label>
